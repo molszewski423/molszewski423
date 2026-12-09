@@ -9,7 +9,7 @@ molszewski423@gmail.com
 
 Two decades in critical care and infectious disease gives you a particular perspective on clinical data: you learn quickly that the difference between a real safety signal and statistical noise can matter enormously. That experience is what led me to build my own clinical AI tooling rather than wait for commercial platforms to catch up. I led my organization to IDSA Antimicrobial Stewardship Center of Excellence designation, and somewhere along the way, a lifelong passion for Linux became the infrastructure that runs it all.
 
-Everything here, the clinical AI platform, the homelab infrastructure, the DevOps and cloud work, has been built entirely in my own time, outside of my clinical pharmacist role. That is precisely the point. This is what I do because I find it genuinely compelling, and it is why I am now looking for engineering roles where these skills are the job, not the hobby.
+Everything here, the clinical AI work, the homelab infrastructure, the DevOps and cloud work, has been built entirely in my own time, outside of my clinical pharmacist role. That is precisely the point. This is what I do because I find it genuinely compelling, and it is why I am now looking for engineering roles where these skills are the job, not the hobby.
 
 The technical foundation goes back further than most. At 10 years old I was writing BASIC, cracking open computers to learn how the hardware worked, and dialing into BBS services on a 286 running MS-DOS, years before the web existed. The command line, the hardware, the problem-solving at the system level: none of it has ever felt foreign. What has changed is that all that accumulated instinct now has a real and productive outlet.
 
@@ -34,9 +34,9 @@ The workspace is designed to be distribution agnostic: a SUSE / openSUSE variant
 
 ---
 
-## Earlier clinical AI projects
+## Foundational clinical AI projects
 
-Retired in October 2026; their ideas are being rebuilt inside LocumView's clinical AI module. Both repos remain public.
+Not in active development, but the groundwork for LocumView's clinical AI module: the local-inference approach, the stewardship logic and the lessons from both carried straight into it.
 
 ### [pv-workbench](https://gitlab.com/molszewski423/pv-workbench)
 
@@ -52,7 +52,7 @@ Antimicrobial stewardship platform surfacing resistance trends, utilization sign
 
 ### ringcatch-agency (private repo) · [ringcatch.io](https://ringcatch.io)
 
-AI chatbot agency for US local small businesses (HVAC, plumbing, electrical, dental, auto repair, law), launched May 2026. Built as an autonomous multi-agent system on Kubernetes: a FastAPI orchestrator with 22 tool endpoints drives scraping, outreach, inbox monitoring and billing agents over an internal event bus, with self-healing recovery (a support agent that detects unhealthy pods, captures their logs and restarts them through the Kubernetes API). The full pipeline from lead scraping to booking was built end to end; most services are currently scaled down while LocumView has my focus, with the public site and core agents still running.
+AI chatbot agency for US local small businesses (HVAC, plumbing, electrical, dental, auto repair, law), launched May 2026. The public site is still up; there have been no customers, and it is not in active development. Built as an autonomous multi-agent system on Kubernetes: a FastAPI orchestrator with 22 tool endpoints drives scraping, outreach, inbox monitoring and billing agents over an internal event bus, with self-healing recovery (a support agent that detects unhealthy pods, captures their logs and restarts them through the Kubernetes API). The full pipeline from lead scraping to booking was built end to end; most services are now scaled down while LocumView has my focus.
 
 **LLM routing:** Gemini 2.5 Flash → local Ollama (gemma4:26b) → Groq llama-3.3-70b → Groq llama-3.1-8b
 
