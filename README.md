@@ -1,41 +1,50 @@
 # Michael Olszewski
 
-**PharmD, BCPS, BCCCP · DevOps Engineer · Clinical AI Developer · Charlotte, NC**
+**PharmD, BCPS, BCCCP · Platform & DevOps Engineer · Clinical AI Developer · Charlotte, NC**
 molszewski423@gmail.com
+
+**Open to:** full-time roles in platform engineering, DevOps, solutions architecture and clinical AI development, ideally in healthcare or pharma but not limited to them, as well as consulting and freelance work.
 
 ---
 
-Twenty years in critical care and infectious disease gives you a particular perspective on clinical data - you learn quickly that the difference between a real safety signal and statistical noise can matter enormously. That experience is what led me to build my own clinical AI tooling rather than wait for commercial platforms to catch up. I led my organization to IDSA Antimicrobial Stewardship Center of Excellence designation, and somewhere along the way, a decades-long passion for Linux became the infrastructure that runs it all.
+Two decades in critical care and infectious disease gives you a particular perspective on clinical data: you learn quickly that the difference between a real safety signal and statistical noise can matter enormously. That experience is what led me to build my own clinical AI tooling rather than wait for commercial platforms to catch up. I led my organization to IDSA Antimicrobial Stewardship Center of Excellence designation, and somewhere along the way, a lifelong passion for Linux became the infrastructure that runs it all.
 
-Everything here - the clinical AI platforms, the homelab infrastructure, the DevOps and cloud work - has been built entirely in my own time, outside of my traditional clinical pharmacist role. That is precisely the point. This is what I do because I find it genuinely compelling, and it is why I am actively looking for consulting and freelance opportunities where these skills can be put to use.
+Everything here, the clinical AI platform, the homelab infrastructure, the DevOps and cloud work, has been built entirely in my own time, outside of my clinical pharmacist role. That is precisely the point. This is what I do because I find it genuinely compelling, and it is why I am now looking for engineering roles where these skills are the job, not the hobby.
 
-The technical foundation goes back further than most. At 10 years old I was writing BASIC, cracking open computers to learn how the hardware worked, and dialing into BBS services on a 286 running MS-DOS - years before the web existed. The command line, the hardware, the problem-solving at the system level - none of it has ever felt foreign. What has changed is that four decades of accumulated instinct now has a real and productive outlet.
+The technical foundation goes back further than most. At 10 years old I was writing BASIC, cracking open computers to learn how the hardware worked, and dialing into BBS services on a 286 running MS-DOS, years before the web existed. The command line, the hardware, the problem-solving at the system level: none of it has ever felt foreign. What has changed is that all that accumulated instinct now has a real and productive outlet.
 
 ---
 
 ## LocumView
 
-### [locumview](https://github.com/molszewski423/locumview)
+### [locumview](https://github.com/molszewski423/locumview) · [locumview.com](https://locumview.com)
 
-Open-source VDI platform on Red Hat Enterprise Linux 10, and my most direct platform-engineering portfolio piece: hardened GNOME/Sway desktops provisioned by Terraform and Ansible, delivered through the browser via Apache Guacamole behind Keycloak SSO and MFA, RDP never exposed, every environment rebuildable from the repo. STIG/CIS hardened with OpenSCAP evidence committed alongside the code, mapped to HIPAA technical safeguards.
+Open-source virtual desktop platform for regulated environments, built in the open on Red Hat Enterprise Linux 10, and my main platform-engineering portfolio piece. Desktops are reached only through the browser, via Apache Guacamole behind Keycloak SSO with enforced MFA and Red Hat IdM; RDP is never exposed, and public access runs through an outbound-only Cloudflare Tunnel.
 
-Beyond the base desktop, it's a platform for research and local LLM usage in regulated environments - the same hardened endpoint carrying agentic tooling and generative applications (clinical and research tooling to start, generalizing to other regulated domains later) built on local models, so nothing regulated leaves the boundary.
+**Version one is complete (October 2026):**
+- The desktop is a signed RHEL 10 bootc image, built, signed (cosign) and attested (SBOM) by CI, installed with LUKS on the vTPM, and provisioned by OpenTofu from a clean clone with zero manual steps. Destroyed and rebuilt from the repository, it passes the DISA STIG image profile with 0 failures, with the OpenSCAP evidence committed beside the code and mapped to HIPAA technical safeguards.
+- Encryption on every network hop, including WireGuard between cluster nodes; secrets in the repo only as SOPS + age ciphertext; every check re-run by CI on each push.
+- LocumView's own desktop components ship as signed, version-pinned RPMs, and desktops accept only images signed with the project key.
 
-Status: early build, Phase 1 (hand-built reference desktop) in progress. A SUSE variant (openSUSE Leap 16.0, tracking SLES 16) is being developed in parallel on a dedicated dev box, `devsuse`, so the platform isn't tied to a single enterprise Linux vendor. Full architecture, phase plan, and ADRs live in the repo.
+**Clinical AI module (live demo since November 2026):** a SMART on FHIR app inside a synthetic OpenEMR, opened from the hardened desktop. Deterministic rules flag findings across antimicrobial stewardship, IV to PO conversion, adverse drug event monitoring and opioid stewardship; a pinned local model explains each finding, behind a guard that withholds any explanation naming data the finding does not contain. The scenario library is 32 synthetic patients, each reviewed against the primary guidelines, with negative controls checked in CI. Nothing leaves the boundary: no real patient data, local inference only. The EHR answers only to LocumView desktops, which present a short-lived certificate from an IdM sub-CA with its key held in the desktop's TPM, so it opens with a single MFA sign-in.
+
+**Catalyst (in progress):** an AI-focused development platform and open-source contribution project, built to help clinicians and other domain experts deepen their engineering skills through practical, reviewable work. It runs standalone or as a desktop delivered through the LocumView access layer.
+
+The workspace is designed to be distribution agnostic: a SUSE / openSUSE variant is in progress and Debian is planned. Architecture, ADRs, roadmap and the full build log with evidence live in the repo.
 
 ---
 
-## Clinical AI
+## Earlier clinical AI projects
+
+Retired in October 2026; their ideas are being rebuilt inside LocumView's clinical AI module. Both repos remain public.
 
 ### [pv-workbench](https://gitlab.com/molszewski423/pv-workbench)
 
-Pharmacovigilance platform for signal detection, MedDRA coding, ICSR narrative drafting, and literature monitoring. Built around a tiered LLM stack: `gemma4:26b` for regulatory Q&A and signal interpretation, `gemma4:e4b` for ICSR narrative generation, and `qwen2.5:7b` for fast intent routing. PRR/ROR disproportionality analysis against FDA FAERS using Evans criteria - with continuity correction for sparse data, Yates' chi-squared correction, and artifact exclusion. RAG over ICH/FDA/EMA guidelines via ChromaDB. All inference runs on a local RTX 5060 Ti via Ollama - no patient data leaves the machine. Deployed as a k3s pod at `http://pv.lan`.
-
-**[argus-bot](https://gitlab.com/molszewski423/pv-workbench)** - Discord bot (Argus#1432) providing mobile access to pv-workbench for signal queries, case lookups, and narrative review.
+Pharmacovigilance platform for signal detection, MedDRA coding, ICSR narrative drafting and literature monitoring, built around a tiered local LLM stack. PRR/ROR disproportionality analysis against FDA FAERS using Evans criteria, with continuity correction for sparse data, Yates' chi-squared correction and artifact exclusion. RAG over ICH/FDA/EMA guidelines via ChromaDB. All inference ran on a local GPU via Ollama.
 
 ### [ams-intelligence](https://gitlab.com/molszewski423/ams-intelligence)
 
-Antimicrobial stewardship platform surfacing resistance trends, utilization signals, and clinical decision support. Backed by two decades of hands-on AMS program leadership including IDSA Center of Excellence designation. Confounding by indication is explicitly modeled - last-resort antibiotics treat the sickest patients in the building; the platform is built to catch that bias. Deployed at `http://ams.lan` on the same k3s cluster.
+Antimicrobial stewardship platform surfacing resistance trends, utilization signals and clinical decision support, backed by two decades of hands-on AMS program leadership. Confounding by indication was explicitly modeled: last-resort antibiotics treat the sickest patients in the building, and the platform was built to catch that bias.
 
 ---
 
@@ -43,109 +52,53 @@ Antimicrobial stewardship platform surfacing resistance trends, utilization sign
 
 ### ringcatch-agency (private repo) · [ringcatch.io](https://ringcatch.io)
 
-Early-stage AI chatbot agency for US local SMBs - HVAC, plumbers, electricians, dental, auto repair, law firms. Launched May 2026, pre-revenue, actively in outreach. Pricing: $450 setup + $89/month. Twenty-four services running in Kubernetes across the cluster - the full pipeline from lead scraping through booking is built and operational, working toward first clients.
+AI chatbot agency for US local small businesses (HVAC, plumbing, electrical, dental, auto repair, law), launched May 2026. Built as an autonomous multi-agent system on Kubernetes: a FastAPI orchestrator with 22 tool endpoints drives scraping, outreach, inbox monitoring and billing agents over an internal event bus, with self-healing recovery (a support agent that detects unhealthy pods, captures their logs and restarts them through the Kubernetes API). The full pipeline from lead scraping to booking was built end to end; most services are currently scaled down while LocumView has my focus, with the public site and core agents still running.
 
-Built as an autonomous multi-agent system: a FastAPI orchestrator with 22 tool endpoints drives scraping, outreach, inbox monitoring, and billing agents over an internal event bus, with self-healing recovery (a support agent that detects unhealthy pods and restarts them via the Kubernetes API, capturing logs first so nothing is lost) and automated 6-hour health reporting.
+**LLM routing:** Gemini 2.5 Flash → local Ollama (gemma4:26b) → Groq llama-3.3-70b → Groq llama-3.1-8b
 
-**LLM routing:** Gemini 2.5 Flash → Ollama gemma4:26b (k3s GPU pod on MikePC) → Groq llama-3.3-70b → Groq llama-3.1-8b
-
-Public via Cloudflare tunnel: `ringcatch.io`, `dashboard.ringcatch.io`. Source is private (real client-facing business) - happy to walk through the architecture and code directly.
+Source is private (a real client-facing business); happy to walk through the architecture and code directly.
 
 ---
 
 ## Infrastructure & Homelab
 
-### Hardware
+A three-node k3s cluster on mixed hardware, run like production:
 
-| Machine | Role | Hardware | OS | LAN |
-|---|---|---|---|---|
-| **MikePC** | k3s control plane + GPU node | RTX 5060 Ti 16 GB | Debian 13 | 192.168.4.54 |
-| **debianbox** | k3s worker · 24/7 server | Intel i3-4130T | Debian 13 | 192.168.4.45 |
-| **devsuse** | SUSE dev box for LocumView (VDI) · not a cluster node | Dell Inspiron 3501 · i5-1035G1 · 8 GB RAM | openSUSE Leap 16.0 | 192.168.4.33 |
-| **ThinkPad T14 Gen 2** | Remote daily driver | i7-1185G7 · 32 GB DDR4 · 512 GB SSD · WiFi 6 | Fedora 45 | - |
-| **debianbook** | Samsung Chromebook Pro | Skylake | Debian 13 · Sway | - |
+| Node | Role |
+|---|---|
+| **Control plane** | 24/7 low-power server (embedded etcd), Traefik ingress, identity and backups |
+| **GPU worker** | Workstation with an RTX 5060 Ti 16 GB: local LLM inference (Ollama), libvirt desktops |
+| **VDI host** | ThinkPad T14 Gen 2, tainted for LocumView desktops only |
 
-debianbox was `archbox` (Arch Linux) on the same hardware until wiped and reinstalled as
-Debian 13 on 2026-07-26 after its last Arch update broke reboot reliability. The cluster
-was originally deliberately three different distros (Debian, Arch, CentOS Stream) to keep
-manifests honest about distro-specific assumptions. After the rebuild it was Debian twice
-and CentOS once, and on 2026-10-04 the CentOS worker (centosbook) was reinstalled as
-**devsuse**, an openSUSE Leap 16.0 development box for the SUSE version of LocumView, my
-Guacamole-based VDI platform. It was intentionally not rejoined: a dev box's churn and
-reboots shouldn't strand cluster pods, and the two remaining nodes have plenty of headroom.
-The cluster is now mikepc + debianbox.
+Alongside them: an openSUSE Leap 16.0 dev box for LocumView's SUSE variant, Debian laptops for Catalyst, and a Raspberry Pi 2 on Alpine for C and Rust learning.
 
-### Current Architecture (updated 2026-10-04)
+**How it runs:**
+- Public services only through an outbound Cloudflare Tunnel; no open inbound ports. Private access over Tailscale.
+- Red Hat IdM for identity and an internal CA, Keycloak for SSO and MFA, mutual TLS for the clinical EHR.
+- Gitea with Gitea Actions CI on the cluster, mirroring public repos to GitHub and GitLab.
+- Nightly restic backups of every node to two independent repositories (the other node and offsite cloud storage), with database dumps instead of raw files and email alerting.
+- Prometheus and Alertmanager monitoring; nftables, CrowdSec and AdGuard Home at the network layer.
+- Local AI: Open WebUI over Ollama on the GPU worker, used by my coding agents and assistants.
 
-```
-                         INTERNET
-                             |
-                    [Cloudflare Tunnel]
-                      (no open ports)
-                             |
-┌────────────────────────────────────────────────────────────────────┐
-│  k3s CLUSTER  (LAN: 192.168.4.x, k3s v1.36)                       │
-│                                                                     │
-│  ┌────────────────────────────────────────────────────────────┐   │
-│  │  MikePC  192.168.4.54  RTX 5060 Ti  (control plane + GPU) │   │
-│  │                                                             │   │
-│  │  namespace: ai                                              │   │
-│  │  ├─ ollama [GPU]  gemma4:26b · gemma4:e4b · qwen3:30b     │   │
-│  │  │               qwen2.5:7b · nomic-embed-text             │   │
-│  │  ├─ pv-workbench      → http://pv.lan                      │   │
-│  │  ├─ ams-intelligence  → http://ams.lan                     │   │
-│  │  ├─ argus-bot         → Discord (Argus#1432)               │   │
-│  │  ├─ traefik ingress                                         │   │
-│  │                                                             │   │
-│  │  namespace: agency  (landing + cloudflared tunnel)          │   │
-│  │  └─ no dependency on debianbox's agency-data-pvc,           │   │
-│  │     so ringcatch.io survives a debianbox outage             │   │
-│  └────────────────────────────────────────────────────────────┘   │
-│                                                                     │
-│  ┌────────────────────────────────────────────────────────────┐   │
-│  │  debianbox  192.168.4.45  i3-4130T  (24/7 worker)          │   │
-│  │                                                             │   │
-│  │  namespace: agency  (21 of 24 services)                    │   │
-│  │  ├─ orchestrator · outreach · scraper                      │   │
-│  │  ├─ command · discord · billing · legal · marketing        │   │
-│  │  ├─ support · success · bi · sales · cfo                   │   │
-│  │  ├─ inbox · delivery · video · dashboard                   │   │
-│  │  ├─ n8n · calcom · kokoro · voice                          │   │
-│  │  └─ postgresql-16 (hostPath PVC)                           │   │
-│  └────────────────────────────────────────────────────────────┘   │
-└────────────────────────────────────────────────────────────────────┘
+**Where it's going:** Proxmox VE as a production hypervisor target, KubeVirt as a learning piece, and an AWS deployment of LocumView alongside the AWS Solutions Architect Associate certification, with CKA after it.
 
-LLM Routing (agency):
-  Gemini 2.5 Flash → Ollama gemma4:26b (k3s GPU pod) → Groq llama-3.3-70b → Groq llama-3.1-8b
-
-LLM Routing (pv-workbench):
-  REASON_MODEL  gemma4:26b   signal detection, regulatory Q&A, MedDRA
-  DRAFT_MODEL   gemma4:e4b   ICSR narratives, digests
-  CHAT_MODEL    qwen2.5:7b   intent routing, Discord general chat
-```
-
-### Where It's Going
-
-Cluster is production-stable. Next phase is AWS hybrid: stateless public-facing services (landing, chatbot, webhook handlers) move to AWS free-tier EC2 while stateful workloads, LLM inference, and clinical AI stay on-prem. Tailscale bridges the two without open ports or VPC peering. Same Kubernetes manifests, new node pool.
-
-### [homelab-infra](https://gitlab.com/molszewski423/homelab-infra)
-
-Full IaC for the cluster: k3s manifests for both namespaces (ai + agency), NVIDIA device plugin setup, Traefik ingress, GitLab CI/CD pipelines. Migrated 24 agency services from Podman quadlets to k3s on 2026-05-31. See **[k3s-homelab](https://gitlab.com/molszewski423/k3s-homelab)** for the full day-one build documentation including lessons learned.
+**[k3s-homelab](https://gitlab.com/molszewski423/k3s-homelab)**: the day-one build documentation, including lessons learned. The current infrastructure-as-code repo is private.
 
 ---
 
 ## Dotfiles & Linux
 
-**[dotfiles](https://gitlab.com/molszewski423/dotfiles)** - Fish, Sway, Kitty, Starship, Waybar for the Rocky Linux daily driver. `install-rocky.sh` sets up a new machine in one command; legacy Debian/Hyprland config kept for history.
+**[dotfiles](https://gitlab.com/molszewski423/dotfiles)**: Fish, Sway, Kitty, Starship and Waybar configuration for my daily-driver laptop (now Fedora), with earlier Rocky Linux and Debian/Hyprland configs kept for history.
 
-**[linux-notes](https://gitlab.com/molszewski423/linux-notes)** - Running log of things worth remembering: hardware quirks, driver fixes, networking gotchas. RTX 5060 Ti Blackwell on Debian, Tailscale/nftables interaction on Arch, i915 firmware dimming, Chromebook UEFI.
+**[linux-notes](https://gitlab.com/molszewski423/linux-notes)**: a running log of things worth remembering: hardware quirks, driver fixes and networking gotchas.
 
 ---
 
 ## Stack
 
-`Python` · `FastAPI` · `LangChain` · `ChromaDB` · `Ollama` · `Streamlit`
-`Kubernetes / k3s` · `Traefik` · `GitLab CI/CD` · `Podman` (image builds)
-`Cloudflare Tunnel` · `Tailscale` · `nftables` · `CrowdSec` · `AdGuard Home`
-`PostgreSQL` · `n8n` · `Terraform` · `AWS EC2`
-`Debian 13` · `Fedora` · `openSUSE Leap` · `Rocky Linux` · `CentOS Stream` · `Sway` · `Fish`
+`RHEL 10` · `bootc` · `OpenTofu` · `Ansible` · `OpenSCAP` · `libvirt / KVM`
+`Kubernetes / k3s` · `Traefik` · `Gitea Actions` · `Podman` · `cosign` · `SOPS + age`
+`Keycloak` · `Red Hat IdM` · `Apache Guacamole` · `Cloudflare Tunnel` · `Tailscale` · `nftables`
+`Python` · `FastAPI` · `TypeScript` · `Ollama` · `OpenEMR` · `FHIR / SMART on FHIR`
+`PostgreSQL` · `MariaDB` · `restic` · `Prometheus` · `AWS`
+`Debian` · `Fedora` · `openSUSE Leap` · `Alpine` · `Sway` · `Fish`
