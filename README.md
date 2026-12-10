@@ -3,7 +3,7 @@
 **PharmD, BCPS, BCCCP · Platform & DevOps Engineer · Clinical AI Developer · Charlotte, NC**
 molszewski423@gmail.com
 
-**Open to:** full-time roles in platform engineering, DevOps, solutions architecture and clinical AI development, ideally in healthcare or pharma but not limited to them, as well as consulting and freelance work.
+**Open to:** full-time roles in platform engineering, DevOps, solutions architecture, clinical AI development, clinical solutions and clinical product, ideally in healthcare or pharma but not limited to them, as well as consulting and freelance work.
 
 ---
 
@@ -52,11 +52,11 @@ Antimicrobial stewardship platform surfacing resistance trends, utilization sign
 
 ### ringcatch-agency (private repo) · [ringcatch.io](https://ringcatch.io)
 
-AI chatbot agency for US local small businesses (HVAC, plumbing, electrical, dental, auto repair, law), launched May 2026. The public site is still up; there have been no customers, and it is not in active development. Built as an autonomous multi-agent system on Kubernetes: a FastAPI orchestrator with 22 tool endpoints drives scraping, outreach, inbox monitoring and billing agents over an internal event bus, with self-healing recovery (a support agent that detects unhealthy pods, captures their logs and restarts them through the Kubernetes API). The full pipeline from lead scraping to booking was built end to end; most services are now scaled down while LocumView has my focus.
+An AI agency stack for local small businesses that I built and operated as a learning project. It is an autonomous multi-agent system on Kubernetes: a FastAPI orchestrator with 22 tool endpoints drives scraping, outreach, inbox monitoring and billing agents over an internal event bus, with self-healing recovery (a support agent that detects unhealthy pods, captures their logs and restarts them through the Kubernetes API) and multi-provider LLM routing. The full pipeline from lead scraping to booking was built end to end.
 
 **LLM routing:** Gemini 2.5 Flash → local Ollama (gemma4:26b) → Groq llama-3.3-70b → Groq llama-3.1-8b
 
-Source is private (a real client-facing business); happy to walk through the architecture and code directly.
+Source is private; happy to walk through the architecture and code directly.
 
 ---
 
@@ -88,7 +88,9 @@ Alongside them: an openSUSE Leap 16.0 dev box for LocumView's SUSE variant, Debi
 
 ## Dotfiles & Linux
 
-**[dotfiles](https://gitlab.com/molszewski423/dotfiles)**: Fish, Sway, Kitty, Starship and Waybar configuration for my daily-driver laptop (now Fedora), with earlier Rocky Linux and Debian/Hyprland configs kept for history.
+My machines span several distributions: Debian with GNOME on my main PC, Debian on the server, Fedora on the ThinkPad, and Alpine with KDE on my main laptop for musl exposure.
+
+**[dotfiles](https://gitlab.com/molszewski423/dotfiles)**: the ThinkPad's configuration: Fish, Starship, Kitty, Foot, Alacritty, Sway, Waybar, Wofi and Mako, with a Fedora install script and GNOME setup scripts. Earlier Rocky Linux, Hyprland and Niri configs are kept for history.
 
 **[linux-notes](https://gitlab.com/molszewski423/linux-notes)**: a running log of things worth remembering: hardware quirks, driver fixes and networking gotchas.
 
