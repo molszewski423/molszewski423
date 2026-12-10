@@ -70,7 +70,7 @@ A three-node k3s cluster on mixed hardware, run like production:
 | **GPU worker** | Workstation with an RTX 5060 Ti 16 GB: local LLM inference (Ollama), libvirt desktops |
 | **VDI host** | ThinkPad T14 Gen 2, tainted for LocumView desktops only |
 
-Alongside them: an openSUSE Leap 16.0 dev box for LocumView's SUSE variant, Debian laptops for Catalyst, and a Raspberry Pi 2 on Alpine for C and Rust learning.
+Alongside them: a daily-driver laptop on Alpine Linux (musl), openSUSE in VMs for LocumView's SUSE variant, and a Raspberry Pi 2 on Alpine for C and Rust learning.
 
 **How it runs:**
 - Public services only through an outbound Cloudflare Tunnel; no open inbound ports. Private access over Tailscale.
@@ -88,9 +88,9 @@ Alongside them: an openSUSE Leap 16.0 dev box for LocumView's SUSE variant, Debi
 
 ## Dotfiles & Linux
 
-My machines span several distributions: Debian with GNOME on my main PC, Debian on the server, Fedora on the ThinkPad, and Alpine with KDE on my main laptop for musl exposure.
+I run several distributions on purpose: Debian on the main PC and server, Fedora on the ThinkPad, Alpine Linux (musl) on my daily-driver laptop and a Raspberry Pi 2, and openSUSE in VMs.
 
-**[dotfiles](https://gitlab.com/molszewski423/dotfiles)**: the ThinkPad's configuration: Fish, Starship, Kitty, Foot, Alacritty, Sway, Waybar, Wofi and Mako, with a Fedora install script and GNOME setup scripts. Earlier Rocky Linux, Hyprland and Niri configs are kept for history.
+**[dotfiles](https://gitlab.com/molszewski423/dotfiles)**: the ThinkPad's Fedora configuration (Fish, Sway, Waybar, Kitty) and setup scripts, with earlier configs kept for history.
 
 **[linux-notes](https://gitlab.com/molszewski423/linux-notes)**: a running log of things worth remembering: hardware quirks, driver fixes and networking gotchas.
 
